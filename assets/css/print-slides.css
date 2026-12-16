@@ -1,0 +1,19 @@
+@page{size:1280px 720px;margin:0}
+html,body,main{display:block;width:100%;height:auto;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,footer,dialog,button,.diffusion button,.cover h1 [aria-hidden]{display:none!important}
+main section,main section[hidden]{
+  display:grid!important;align-content:center;width:100%;height:720px;
+  padding:0 96px;margin:0;break-after:page;break-inside:avoid;
+  position:relative;animation:none;font-size:20px;counter-increment:slide
+}
+main section:last-child{break-after:auto}
+main section:after{content:'Yu-Hsuan Chi    /    ' counter(slide,decimal-leading-zero);white-space:pre;position:absolute;bottom:26px;right:46px;color:#696760;font:14px Arial}
+main .cover{align-items:center}
+main .cover:after{display:none}
+main .mask-pair{width:720px}
+main .award .certificate{width:325px}
+main .project-start h2{font-size:2.65em}
+main .segmentation .evaluation{margin-top:20px}
+main #overview a{padding:1em 0}
+main .bars meter{print-color-adjust:exact}
+main .split{column-gap:6%;row-gap:0}

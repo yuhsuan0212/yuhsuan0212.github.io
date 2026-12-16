@@ -1,0 +1,37 @@
+@page{size:A4;margin:12mm 15mm}
+body{background:white;color:#222;font:10.5pt/1.33 Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,footer,dialog,svg,.art,.status,.intro>p,small,details,figure,img,.certificate,.certificate-link,.links span,h1 [aria-hidden]{display:none!important}
+main.wrap{width:100%;max-width:none}
+.hero,.cards,.cards>div,section article,#education article{display:block;padding:0;margin:0}
+.intro{pointer-events:auto}
+.intro h1,.intro .role{display:inline-block;margin:0 12px 0 0;vertical-align:baseline}
+.intro h1{font-size:30pt}
+.intro .role{font-size:15pt}
+.intro .links{display:flex;gap:16px;margin:4pt 0 0}
+.links a,.links .pill,#present,section .external{color:#963615;border:none;background:none;padding:0;font:10pt/1.3 Arial;text-decoration:none;margin:0;display:inline}
+.links a[aria-label]:after{content:attr(aria-label)}
+.links .pill:first-child:after{content:"yuhsuan.chii@gmail.com"}
+section{border:none;padding:0;margin-top:15pt}
+section h2{font:600 13pt/1.25 Arial;letter-spacing:-.02em;color:#983412;border-bottom:1px solid #d6d2cd;margin:0 0 6pt;padding-bottom:2pt}
+section h3,.cards h3,#skills h3{font:600 10.8pt/1.3 Arial;margin:0;min-height:0;letter-spacing:0}
+section p,article,#education p,#education em{font-size:10.5pt;color:#333;margin:2pt 0 0;line-height:1.42}
+article+article,.cards>div+div,#education article+article{margin-top:9pt;padding:0;border:0}
+#education article{position:relative}
+#education aside{position:absolute;top:0;right:0;font-size:10pt}
+#research article>div:first-child h3,#research article>div:first-child aside,#awards h3,#awards strong{display:inline}
+#research aside,#awards aside,.cards aside{font:9.5pt Arial;color:#484848}
+#research aside:before,#awards strong:before{content:"  /  ";white-space:pre}
+#research article>div+div h3{display:none}
+#research .mtk{display:none}
+#research article+article h3:first-child:before{content:"MediaTek"}
+.cards>div{position:relative}
+.cards>div>div,.cards>div>a.external{position:absolute;top:0;right:0}
+.cards>div>div a+a{margin-left:10px}
+.cards h3{display:inline}
+.cards aside{display:inline;margin-left:8px}
+#skills article,#skills article+article{display:grid;grid-template-columns:32% 68%;padding:0;margin-top:3pt}
+#skills h3,#skills article div{font-size:10pt;line-height:1.32}
+#awards aside,#awards p{display:inline;font-size:10pt}
+#awards p:before{content:"";display:block}
+#awards aside:before{content:" / "}
+#awards .certificate-link{display:none}

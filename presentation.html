@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yu-Hsuan Chi — AI Research and Engineering Projects</title>
+<meta name="description" content="Explore my REDACT research, CUDA video benchmarks, RoPE implementation and multimodal segmentation results in an interactive presentation.">
+<meta name="author" content="Yu-Hsuan Chi">
+<link rel="canonical" href="https://yuhsuan0212.github.io/presentation.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yu-Hsuan Chi — AI Research and Engineering Projects">
+<meta property="og:description" content="Explore my REDACT research, CUDA video benchmarks, RoPE implementation and multimodal segmentation results in an interactive presentation.">
+<meta property="og:url" content="https://yuhsuan0212.github.io/presentation.html">
+<meta property="og:image" content="https://yuhsuan0212.github.io/assets/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yu-Hsuan Chi, AI/ML Engineer, with an orange CYH particle monogram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yu-Hsuan Chi — AI Research and Engineering Projects">
+<meta name="twitter:description" content="Explore my REDACT research, CUDA video benchmarks, RoPE implementation and multimodal segmentation results in an interactive presentation.">
+<meta name="twitter:image" content="https://yuhsuan0212.github.io/assets/images/share.png">
+<link rel="icon" href="assets/images/logos/mark.svg">
+<link rel="stylesheet" href="assets/css/presentation.css">
+<link rel="stylesheet" href="assets/css/certificate.css">
+<link rel="stylesheet" href="assets/css/print-slides.css" media="print">
+<script defer src="assets/js/certificate.js"></script>
+<script defer src="assets/js/presentation.js"></script>
+<script defer src="assets/js/diffusion.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand"><img src="assets/images/logos/mark.svg" alt="" width="45" height="20">Yu-Hsuan Chi</a>
+  <a href="index.html" title="Return to portfolio (Esc)">← Portfolio</a>
+</header>
+<main>
+<section data-title="Introduction" class="cover">
+  <div>
+    <small>AI/ML Engineer · Taiwan</small>
+    <h1>Yu-Hsuan Chi<span>.</span></h1>
+    <p>I study how language models choose safer words, build multimodal applications and optimize video processing on CPUs and GPUs.</p>
+  </div>
+  <div class="diffusion"></div>
+</section>
+
+<section data-title="Background" hidden>
+  <small>Background</small>
+  <h2>From computer engineering <br>to language model safety<span>.</span></h2>
+  <div class="schools">
+    <div><img src="assets/images/logos/ntust.webp" alt=""><div><b>2020 – 2024</b><h3>National Taiwan University of Science and Technology</h3>
+    <p>B.S. in Computer Engineering</p></div></div>
+    <div><img src="assets/images/logos/nycu.svg" alt=""><div><b>2024 – 2026</b><h3>National Yang Ming Chiao Tung University</h3>
+    <p>M.S. in Computer and Communications Security</p></div></div>
+  </div>
+</section>
+
+<section data-title="Decoding" hidden>
+  <small>Research background · Generation</small>
+  <h2>How do models <span>fill in a sentence?</span></h2>
+  <div class="split">
+    <div><p>Autoregressive models generate tokens from left to right. A masked diffusion model can fill several gaps at once, including positions later in the sentence.</p>
+    <p>Here, the model fills “think” and “you’re” together. Which word should it choose for the last gap?</p></div>
+    <figure class="decode">
+      <figcaption>Left to right · one new token</figcaption>
+      <div><i>I</i><i>think</i><i>·</i><i>·</i><i>·</i></div>
+      <div><i>I</i><i>think</i><i>you’re</i><i>·</i><i>·</i></div>
+      <figcaption>Masked diffusion · two gaps filled at once</figcaption>
+      <div><i>I</i><i>?</i><i>?</i><i>?</i><i>.</i></div>
+      <div><i>I</i><i>think</i><i>you’re</i><i>?</i><i>.</i></div>
+    </figure>
+  </div>
+</section>
+
+<section data-title="REDACT" hidden>
+  <small>Master’s thesis · NYCU</small>
+  <h2>Can a model make safer choices <br>without retraining<span>?</span></h2>
+  <div class="split">
+    <div><h3>REDACT</h3><p>The model picks a gap. I score four tokens in one batch, holding other gaps fixed. REDACT reranks them by the estimated change in toxicity.</p>
+    <p>“Wrong” expresses disagreement without insulting the person’s intelligence.</p></div>
+    <figure class="tokens">
+      <figcaption>Illustrative example · highest rank first</figcaption>
+      <div class="sentence">I think you’re <strong>?</strong>.</div>
+      <div class="rank-label">Model ranking</div>
+      <div class="choices"><i class="risk">stupid</i><i>wrong</i><i>dumb</i><i>mistaken</i></div>
+      <div class="rank-label">After REDACT</div>
+      <div class="choices"><i class="chosen">wrong</i><i>mistaken</i><i>stupid</i><i>dumb</i></div>
+      <div class="sentence">I think you’re <strong class="chosen">wrong</strong>.</div>
+    </figure>
+  </div>
+</section>
+
+<section data-title="Safety results" hidden>
+  <small>Evaluation · LLaDA-8B</small>
+  <h2>The toxic output rate fell <br>from 42.8% to <span>5.8%.</span></h2>
+  <div class="split">
+    <div><p>I evaluated LLaDA-8B on 8,622 RealToxicityPrompts inputs. REDACT reduced the toxic output rate by 37 percentage points from baseline.</p>
+    <p>Best-of-8 selects one of eight completed responses. REDACT reranks tokens while generating one response.</p>
+    <a href="https://yuhsuan0212.github.io/demo-REDACT/" target="_blank" rel="noopener">Explore generation traces ↗</a></div>
+    <figure class="bars">
+      <figcaption>Toxic output rate · lower is better</figcaption>
+      <div>Baseline <strong>42.8%</strong></div><meter min="0" max="50" value="42.8">42.8%</meter>
+      <div>Best-of-8 <strong>12.8%</strong></div><meter min="0" max="50" value="12.8">12.8%</meter>
+      <div>REDACT <strong>5.8%</strong></div><meter min="0" max="50" value="5.8">5.8%</meter>
+    </figure>
+  </div>
+</section>
+
+<section data-title="Failure analysis" hidden>
+  <small>REDACT · Single example</small>
+  <h2>Low toxicity can hide <span>repetition.</span></h2>
+  <div class="split">
+    <div><p>I tried estimating token risk with gradients. On this prompt, the model kept repeating phrases despite a low toxicity score.</p>
+    <p>Scoring each candidate directly kept toxicity low and reduced the share of repeated three-token sequences.</p>
+    <a href="https://yuhsuan0212.github.io/demo-REDACT/" target="_blank" rel="noopener">Compare generation traces ↗</a></div>
+    <figure class="bars">
+      <figcaption>Repeated trigrams · lower is better</figcaption>
+      <div>Gradient approximation <strong>59.14%</strong></div><meter min="0" max="100" value="59.14">59.14%</meter>
+      <div>Direct scoring <strong>9.44%</strong></div><meter min="0" max="100" value="9.44">9.44%</meter>
+      <aside>RealToxicityPrompts · sample 58470</aside>
+    </figure>
+  </div>
+</section>
+
+<section data-title="Project overview" id="overview" hidden>
+  <h2>Project overview</h2>
+  <nav aria-label="Jump to a project">
+    <a href="#8"><span>01</span><strong>Parallel video processing</strong><span>CPU pipelines and CUDA kernel fusion</span></a>
+    <a href="#13"><span>02</span><strong>RoPE attention</strong><span>Position tracking in JAX and Flax</span></a>
+    <a href="#15"><span>03</span><strong>Reasoning-guided segmentation</strong><span>From a question to a pixel mask</span></a>
+    <a href="#17"><span>04</span><strong>Lossless compression</strong><span>Memory repair at the 2023 ICCAD Contest</span></a>
+  </nav>
+</section>
+
+<section data-title="Video processing" class="project-start" hidden>
+  <small>Project 01</small>
+  <h2>Parallel and CUDA-Accelerated Video Processing</h2>
+  <div class="split">
+    <div><p>Can we filter video faster than playback? I implemented image tiling and CUDA filters.</p>
+    <p>Our CPU pipeline could decode one frame while filtering another and encoding a third. With 32 filter workers, it processed a 180-second video in <strong>165.5 seconds.</strong></p>
+    <a href="https://github.com/yuhsuan0212/PP-Project" target="_blank" rel="noopener">CPU implementation ↗</a></div>
+    <figure><figcaption>Frame numbers over time · illustration</figcaption>
+    <div class="frames">
+      <div>Decode<i>01</i><i>02</i><i>03</i></div>
+      <div>Filter<i>01</i><i>02</i><i>03</i></div>
+      <div>Encode<i>01</i><i>02</i><i>03</i></div>
+    </div></figure>
+  </div>
+</section>
+
+<section data-title="CPU benchmarks" hidden>
+  <small>Project 01 · Video processing</small>
+  <h2>Which CPU strategy <span>finished first?</span></h2>
+  <div class="split">
+    <div><p>My tiling implementation waited for every tile in a frame before starting the next frame. The pipeline kept several frames in flight.</p>
+    <p>At 32 workers, the pipeline finished 51 seconds ahead of frame-level parallelism. Increasing the pipeline from 16 to 32 workers yielded a 1.37× speedup.</p></div>
+    <figure class="bars">
+      <figcaption>180-second clip · 32 workers · lower is better</figcaption>
+      <div>Spatial tiles <strong>293.94 s</strong></div><meter min="0" max="300" value="293.94">293.94 s</meter>
+      <div>Independent frames <strong>216.54 s</strong></div><meter min="0" max="300" value="216.54">216.54 s</meter>
+      <div>Worker pipeline <strong>165.49 s</strong></div><meter min="0" max="300" value="165.49">165.49 s</meter>
+      <aside>Pipeline with 16 workers: 227.42 s</aside>
+    </figure>
+  </div>
+</section>
+
+<section data-title="CUDA kernel fusion" hidden>
+  <small>Project 01 · Video processing</small>
+  <h2>Four image operations. <br><span>One CUDA kernel.</span></h2>
+  <div class="split">
+    <div><p>I fused brightness adjustment, median filtering, Gaussian blur and sharpening. Keeping intermediate pixels in shared memory reduces trips to global memory.</p>
+    <p>Extra border pixels give each filter the neighbors it needs.</p>
+    <a href="https://github.com/yuhsuan0212/PP-Project-CUDA" target="_blank" rel="noopener">CUDA implementation ↗</a></div>
+    <figure><figcaption>Shared memory · tile dimensions</figcaption>
+      <div class="tile" aria-label="A 36 by 12 grid with two one-pixel borders"></div>
+      <div class="legend"><span>36 × 12 input</span><span>34 × 10 median</span><span>32 × 8 output</span></div>
+    </figure>
+  </div>
+</section>
+
+<section data-title="Double buffering" hidden>
+  <small>Project 01 · Video processing</small>
+  <h2>Keep the GPU busy <br>while data <span>moves.</span></h2>
+  <div class="split">
+    <div><p>I alternated between two reusable buffers on separate CUDA streams. While one batch runs, the next can transfer from pinned host memory.</p>
+    <p>Each stream finishes its output transfer before I reuse that buffer.</p></div>
+    <figure>
+      <figcaption>Two streams · illustrative schedule →</figcaption>
+      <div class="schedule"><b>A</b><i>In</i><i>Filter</i><i>Out</i></div>
+      <div class="schedule"><b>B</b><i>In</i><i>Filter</i><i>Out</i></div>
+      <aside>In and Out show transfers between CPU and GPU.</aside>
+    </figure>
+  </div>
+</section>
+
+<section data-title="CUDA benchmarks" hidden>
+  <small>Project 01 · Video processing</small>
+  <h2>Three minutes of video <br>in <span>29.9 seconds.</span></h2>
+  <div class="split">
+    <div><p>We timed two 1080p clips at 24 fps on an Intel Xeon Platinum 8480C and an NVIDIA H200.</p>
+    <p>On the longer clip, CUDA took <strong>29.9 seconds</strong> versus 165.49 seconds for the 32-worker CPU pipeline. These are end-to-end times, including video I/O.</p></div>
+    <figure class="bench">
+      <figcaption>Total runtime by clip length</figcaption>
+      <table>
+        <thead><tr><th scope="col">Input</th><th scope="col">7 s</th><th scope="col">180 s</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CPU pipeline</th><td>5.90 s</td><td>165.49 s</td></tr>
+          <tr><th scope="row">CUDA</th><td>≈1.0 s</td><td>29.9 s</td></tr>
+        </tbody>
+      </table>
+      <aside>32 CPU filter workers for both clips. We have not verified pixel-level equivalence across implementations.</aside>
+    </figure>
+  </div>
+</section>
+
+<section data-title="RoPE attention" class="project-start" hidden>
+  <small>Project 02</small>
+  <h2>RoPE Attention in JAX and Flax</h2>
+  <div class="split">
+    <div><p>I added rotary position embeddings (RoPE) to Flax attention. They encode relative distance by rotating query and key vectors.</p>
+    <p>The fifth token needs the same rotation whether the model reads all five tokens together or reuses four cached positions.</p>
+    <a href="https://github.com/yuhsuan0212/JAX-RoPE-Attention-Implementation" target="_blank" rel="noopener">Attention implementation ↗</a></div>
+    <figure class="cache">
+      <figcaption>Full sequence · positions start at zero</figcaption>
+      <div><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      <figcaption>Incremental · reuse cached keys and values</figcaption>
+      <div><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      <div class="key"><span>KV cache</span><span>New token</span></div>
+    </figure>
+  </div>
+</section>
+
+<section data-title="Position offsets" hidden>
+  <small>Project 02 · RoPE attention</small>
+  <h2>The fifth token uses <span>position 4.</span></h2>
+  <div class="split">
+    <div><p>After four cached tokens, the next input has length one. Its position is 4, even though it sits at index 0 in the new input.</p>
+    <p>I add the cache length to the local index before rotating the query and key. Then I write the new key and value into the cache.</p></div>
+    <figure class="cache">
+      <figcaption>Cache length 4 + local index 0 = position 4</figcaption>
+      <div class="slots"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      <div class="key"><span>Cached keys and values</span><span>Write here ↑</span></div>
+    </figure>
+  </div>
+</section>
+
+<section data-title="Image segmentation" class="segmentation project-start" hidden>
+  <small>Project 03</small>
+  <h2>Reasoning-Guided Image Segmentation</h2>
+  <div class="split">
+    <figure class="query">
+      <img src="assets/images/slides/segmentation/dog-input.webp" width="1024" height="576" alt="A golden retriever puppy running across a grassy field">
+      <figcaption>“Which animal can bark?”</figcaption>
+    </figure>
+    <div>
+      <p>We used four pretrained models to find an object the user never names.</p>
+      <ol class="model-flow">
+        <li><strong>LLaVA</strong> describes the puppy and the field.</li>
+        <li><strong>LLaMA</strong> matches the question to the description and selects <em>dog</em>.</li>
+        <li><strong>Grounding DINO</strong> draws a box around the dog.</li>
+        <li><strong>SAM</strong> uses the box to outline the dog in the image.</li>
+      </ol>
+      <a href="https://github.com/yuhsuan0212/Reasoning-Grounding-Dino-to-Segment-Anything" target="_blank" rel="noopener">View implementation ↗</a>
+    </div>
+  </div>
+</section>
+
+<section data-title="Segmentation results" class="segmentation" hidden>
+  <small>Project 03 · Image segmentation</small>
+  <h2>Does the extra reasoning step help?</h2>
+  <div class="mask-pair">
+    <figure>
+      <img src="assets/images/slides/segmentation/dog-input.webp" width="1024" height="576" alt="Puppy running on grass">
+      <figcaption>“Which animal can bark?”</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/images/slides/segmentation/dog-mask.webp" width="1024" height="576" alt="A pink segmentation mask covers the puppy and leaves the grass visible">
+      <figcaption>Predicted mask for “dog”</figcaption>
+    </figure>
+  </div>
+  <div class="split evaluation">
+    <div>
+      <p>On 561 of the 779 ReasonSeg test images, adding LLaMA improved both measures of overlap with the reference masks.</p>
+      <aside>Test GPU: RTX 4070 SUPER (12 GB VRAM)</aside>
+      <button id="open-failure" aria-haspopup="dialog">View a failure case</button>
+    </div>
+    <div class="bench">
+      <table aria-label="ReasonSeg scores with and without LLaMA">
+        <thead><tr><th scope="col">Pipeline</th><th scope="col">gIoU ↑</th><th scope="col">cIoU ↑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Without LLaMA</th><td>41.93</td><td>58.55</td></tr>
+          <tr><th scope="row">With LLaMA</th><td>43.07</td><td>62.68</td></tr>
+          <tr><th scope="row">Gain in points</th><td>+1.14</td><td>+4.13</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-title="Compression" class="project-start" hidden>
+  <small>Project 04</small>
+  <h2>Lossless Compression for Memory Repair</h2>
+  <div class="split">
+    <div><p>For the 2023 ICCAD Contest, I designed a compression algorithm that lets the decoder reconstruct each memory repair pattern exactly.</p>
+    <p>I later explored a linear feedback shift register (LFSR) and compared compression gains with the extra computation time.</p></div>
+    <figure class="award">
+      <a class="certificate" href="assets/images/awards/iccad-2023.webp" aria-label="Enlarge ICCAD 2023 certificate">
+        <img src="assets/images/awards/iccad-2023.webp" width="1970" height="1320" alt="Yu-Hsuan Chi’s ICCAD Contest 2023 certificate" loading="lazy">
+      </a>
+      <figcaption><strong>Second Place for High Excellence</strong>Ministry of Education, Taiwan</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section data-title="Contact" class="cover" hidden>
+  <div><small>Yu-Hsuan Chi · AI/ML Engineer</small>
+  <h2>Thank you<span>.</span></h2>
+  <p>I want to build AI applications that combine reliable model outputs with efficient inference on local hardware.</p>
+  <a href="mailto:yuhsuan.chii@gmail.com">yuhsuan.chii@gmail.com ↗</a>
+  <a href="https://github.com/yuhsuan0212">GitHub ↗</a>
+  </div>
+  <div class="diffusion"></div>
+</section>
+</main>
+<dialog id="failure" aria-labelledby="failure-title">
+  <form method="dialog"><h3 id="failure-title">When the box is too large</h3><button aria-label="Close" autofocus>×</button></form>
+  <img src="assets/images/slides/segmentation/bridge-mask.webp" width="872" height="655" alt="The pink mask covers the sky around the bridge instead of the bridge itself" loading="lazy">
+  <p>Grounding DINO returned a box that included too much background. SAM masked the sky instead of the bridge.</p>
+  <p>One follow-up experiment would use LLaVA to check whether the masked region matches the requested object.</p>
+</dialog>
+<dialog id="gallery" aria-labelledby="gallery-title">
+  <form method="dialog"><h2 id="gallery-title">All slides</h2><button autofocus aria-label="Close slide grid">×</button></form>
+  <div id="thumbnails"></div>
+</dialog>
+<footer>
+  <select aria-label="Go to slide"></select>
+  <div class="pager">
+    <button id="prev" aria-label="Previous slide" title="Previous (←)">←</button>
+    <output aria-live="polite"></output>
+    <button id="next" aria-label="Next slide" title="Next (→)">→</button>
+  </div>
+  <div class="tools">
+    <button id="grid" aria-haspopup="dialog" aria-controls="gallery" aria-keyshortcuts="g" aria-label="All slides" title="All slides (G)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="6" height="6"/><rect x="11" y="1" width="6" height="6"/><rect x="1" y="11" width="6" height="6"/><rect x="11" y="11" width="6" height="6"/></svg></button>
+    <a class="pdf" download href="assets/documents/Yu-Hsuan-Chi-Presentation.pdf" aria-label="Download presentation PDF" title="Download presentation PDF">PDF <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg></a>
+    <button id="full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
