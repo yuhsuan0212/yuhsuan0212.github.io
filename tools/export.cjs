@@ -1,12 +1,37 @@
-// Run npm install and npm run export with Chrome installed. The site itself is static.
+// Run npm ci and npm run export with Chrome and pdfLaTeX (including XCharter).
 const fs = require('node:fs/promises')
+const { tmpdir } = require('node:os')
+const execFile = require('node:util').promisify(require('node:child_process').execFile)
 const { resolve } = require('node:path')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 const { PDFDocument } = require('pdf-lib')
 const sharp = require('sharp')
 
+async function compileResume() {
+  const cwd = await fs.mkdtemp(resolve(tmpdir(), 'public-resume-'))
+  try {
+    const source = await fs.readFile('resume/general.tex', 'utf8')
+    if (/\+886|\btel:|\b09(?:[ -]?\d){8}\b/.test(source)) {
+      throw Error('Check the public resume for private contact details')
+    }
+    await fs.writeFile(resolve(cwd, 'general.tex'), source)
+    for (let pass = 0; pass < 2; pass++) {
+      await execFile('pdflatex', ['-interaction=nonstopmode', '-halt-on-error',
+        '-no-shell-escape', 'general.tex'], {cwd, windowsHide:true, timeout:60000})
+    }
+    const bytes = await fs.readFile(resolve(cwd, 'general.pdf'))
+    const doc = await PDFDocument.load(bytes)
+    if (doc.getPageCount() !== 1) throw Error('Public resume must fit on one page')
+    console.log('Resume: 1 page')
+    return bytes
+  } finally {
+    await fs.rm(cwd, {recursive:true, force:true})
+  }
+}
+
 async function generate(browser) {
+  const resume = await compileResume()
   const page = await browser.newPage({viewport:{width:1280,height:720}, reducedMotion:'reduce'})
   const base = pathToFileURL(resolve('index.html'))
   const home = 'https://yuhsuan0212.github.io/'
@@ -60,7 +85,6 @@ async function generate(browser) {
   await page.evaluate(()=>{document.title='Yu-Hsuan Chi | AI Research and Engineering'})
   const slides = await pdf('Presentation',count)
   await load('index.html')
-  const resume = await pdf('Resume',1)
   await page.setViewportSize({width:1200,height:630})
   await page.addStyleTag({content:`
     header,footer,section,.links,.status,.intro p{display:none!important}

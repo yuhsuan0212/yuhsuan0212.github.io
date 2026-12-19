@@ -1,0 +1,179 @@
+%-------------------------
+% Resume in LaTeX (Jake's Resume style — Official 11pt)
+% Version: Public resume
+% Author: Yu-Hsuan Chi
+%------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{XCharter}
+\usepackage{latexsym}
+\usepackage[a4paper,margin=13mm]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{5pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-7pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated PDF is machine readable / ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-1pt}\item
+    \begin{tabular*}{0.99\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.05in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\hypersetup{pdfauthor={Yu-Hsuan Chi},pdftitle={Yu-Hsuan Chi - AI/ML Engineer}}
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Yu-Hsuan Chi} \\ \vspace{2pt}
+    \small AI/ML Engineer $|$
+    \href{mailto:yuhsuan.chii@gmail.com}{\underline{yuhsuan.chii@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/yuhsuan0212}{\underline{LinkedIn}} $|$
+    \href{https://github.com/yuhsuan0212}{\underline{GitHub}} $|$
+    \href{https://yuhsuan0212.github.io/}{\underline{Portfolio}}
+\end{center}
+\vspace{-11pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
+      {M.S. in Computer and Communications Security}{Sep 2024 -- Sep 2026}
+      \vspace{-2pt}
+      \begin{itemize}[leftmargin=0.16in, label={}, topsep=0pt, partopsep=0pt, parsep=0pt]
+        \item\small{\textit{Thesis:} Inference-Time Derisking in Masked Diffusion}\vspace{-4pt}
+      \end{itemize}
+    \resumeSubheading
+      {National Taiwan University of Science and Technology (NTUST)}{Taipei, Taiwan}
+      {B.S. in Computer Engineering}{Sep 2020 -- Jun 2024}
+  \resumeSubHeadingListEnd
+\vspace{-7pt}
+
+%-----------RESEARCH EXPERIENCE-----------
+\section{Research Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Taiwan AI Center of Excellence (AICoE), NYCU}{Nov 2025 -- Aug 2026}
+      {Graduate Researcher $|$ LLM Inference and Safety \textnormal{(\href{https://github.com/yuhsuan0212/itd-md}{\underline{REDACT Code}}, \href{https://yuhsuan0212.github.io/demo-REDACT/}{\underline{Trace Demo}}, \href{https://github.com/yuhsuan0212/FK-DLM-Steering}{\underline{FK Baseline}})}}{Hsinchu, Taiwan}
+      \resumeItemListStart
+        \resumeItem{Developed \textbf{REDACT} in PyTorch to rerank candidate tokens during masked diffusion decoding without retraining the language model. Tested on LLaDA-8B and Dream-7B.}
+        \resumeItem{On 8,622 RealToxicityPrompts inputs, risk-gated REDACT ($K=4$) reduced the s-nlp toxic output rate on LLaDA-8B from \textbf{42.8\% to 5.7\%}. It took \textbf{66.2\% less time} than Best-of-8 (12.8\% toxic outputs).}
+        \resumeItem{Built an interactive trace viewer to investigate repetitive outputs under gradient guidance and compare token choices with direct risk scoring.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {MediaTek Advanced Research Center $\times$ NYCU}{Sep 2025 -- May 2026}
+      {Graduate Research Collaborator $|$ Industry--Academia Research}{Hsinchu, Taiwan}
+      \resumeItemListStart
+        \resumeItem{Helped design SDAR experiments and analyzed GSM8K and MATH-500 results to evaluate how GRPO post-training and token remasking affect mathematical reasoning.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-7pt}
+
+%-----------PROJECTS-----------
+\section{Selected Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Rotary Attention and KV Caching} \href{https://github.com/yuhsuan0212/JAX-RoPE-Attention-Implementation}{[\underline{GitHub}]} $|$ \emph{Python, JAX, Flax NNX}}{Sep 2025 -- Oct 2025}
+      \resumeItemListStart
+        \resumeItem{Implemented rotary position embeddings (RoPE) in Flax NNX multi-head attention for GPT-2, with precomputed complex rotations for queries and keys.}
+        \resumeItem{Used the KV cache length to select the correct rotation during incremental decoding and updated cached keys and values with JAX's \texttt{dynamic\_update\_slice}.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{CUDA Video Processing} \href{https://github.com/yuhsuan0212/PP-Project}{[\underline{CPU}]} \href{https://github.com/yuhsuan0212/PP-Project-CUDA}{[\underline{CUDA}]} $|$ \emph{CUDA C/C++, Python, CuPy}}{Sep 2025 -- Dec 2025}
+      \resumeItemListStart
+        \resumeItem{Implemented CPU image tiling and CUDA filters. On a 180-second 1080p clip, the NVIDIA H200 ran the pipeline in 29.9 s versus 165.49 s for our 32-worker CPU pipeline, a \textbf{5.5$\times$ end-to-end speedup}.}
+        \resumeItem{Fused four filters into one kernel using shared-memory tiles. Overlapped transfers and computation with pinned host memory, double buffering and two CUDA streams.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Reasoning-Guided Image Segmentation} \href{https://github.com/yuhsuan0212/Reasoning-Grounding-Dino-to-Segment-Anything}{[\underline{GitHub}]} $|$ \emph{Ollama, Grounding DINO, SAM}}{Dec 2024 -- Sep 2025}
+      \resumeItemListStart
+        \resumeItem{Integrated local LLM inference with Grounding DINO and SAM to segment objects described by their function. Wrote evaluation scripts to isolate the effect of adding LLaMA to the LLaVA pipeline.}
+        \resumeItem{On 561 of 779 ReasonSeg test images, cIoU rose from \textbf{58.55 to 62.68} and gIoU from 41.93 to 43.07.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-7pt}
+
+%-----------HONORS & AWARDS-----------
+\section{Honors \& Awards}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Second Place for High Excellence, ICCAD Contest} $|$ \emph{Ministry of Education, Taiwan}}{2023}
+      \resumeItemListStart
+        \resumeItem{Designed lossless compression algorithms for memory repair data in C/C++ and compared compression ratio and runtime for a linear feedback shift register (LFSR) variant.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-7pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.05in, label={}, itemsep=1pt, parsep=0pt]
+  \item\small \textbf{Languages:} Python, C/C++, CUDA C++, Shell
+  \item\small \textbf{GPU and Parallel Computing:} CuPy, kernel fusion, shared-memory tiling, CUDA streams, multithreading
+  \item\small \textbf{ML Frameworks:} PyTorch, JAX, Flax NNX, Hugging Face Transformers
+  \item\small \textbf{Systems:} Linux, Docker, Git, CMake, Linux FUSE
+  \item\small \textbf{LLM Deployment and Testing:} SGLang, Ollama, FP8 and KV cache quantization, speculative decoding
+\end{itemize}
+
+\end{document}

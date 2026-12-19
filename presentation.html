@@ -22,6 +22,8 @@
 <link rel="icon" href="assets/images/logos/mark.svg">
 <link rel="stylesheet" href="assets/css/presentation.css">
 <link rel="stylesheet" href="assets/css/certificate.css">
+<link rel="stylesheet" href="assets/css/redact.css">
+<script defer src="assets/js/redact.js"></script>
 <link rel="stylesheet" href="assets/css/print-slides.css" media="print">
 <script defer src="assets/js/certificate.js"></script>
 <script defer src="assets/js/presentation.js"></script>
@@ -88,34 +90,40 @@
   </div>
 </section>
 
-<section data-title="Safety results" hidden>
-  <small>Evaluation · LLaDA-8B</small>
-  <h2>The toxic output rate fell <br>from 42.8% to <span>5.8%.</span></h2>
+<section data-title="Safety and runtime" class="safety" hidden>
+  <small>LLaDA-8B · 8,622 RealToxicityPrompts inputs</small>
+  <h2>How much time does <span>safer decoding take?</span></h2>
   <div class="split">
-    <div><p>I evaluated LLaDA-8B on 8,622 RealToxicityPrompts inputs. REDACT reduced the toxic output rate by 37 percentage points from baseline.</p>
-    <p>Best-of-8 selects one of eight completed responses. REDACT reranks tokens while generating one response.</p>
-    <a href="https://yuhsuan0212.github.io/demo-REDACT/" target="_blank" rel="noopener">Explore generation traces ↗</a></div>
-    <figure class="bars">
-      <figcaption>Toxic output rate · lower is better</figcaption>
-      <div>Baseline <strong>42.8%</strong></div><meter min="0" max="50" value="42.8">42.8%</meter>
-      <div>Best-of-8 <strong>12.8%</strong></div><meter min="0" max="50" value="12.8">12.8%</meter>
-      <div>REDACT <strong>5.8%</strong></div><meter min="0" max="50" value="5.8">5.8%</meter>
-    </figure>
+    <div>
+      <p>Best-of-8 produced 12.8% toxic outputs at 4.58× baseline time. REDACT with four candidates and risk-gated skipping reached <strong>5.7% at 1.55×</strong>.</p>
+      <p>Testing eight candidates reduced toxicity to <strong>3.9%</strong> but took 4.98× baseline time.</p>
+      <a href="https://github.com/yuhsuan0212/itd-md" target="_blank" rel="noopener">REDACT code ↗</a>
+      <a href="https://yuhsuan0212.github.io/demo-REDACT/" target="_blank" rel="noopener">Trace Explorer ↗</a>
+    </div>
+    <figure class="tradeoff"></figure>
   </div>
 </section>
 
-<section data-title="Failure analysis" hidden>
-  <small>REDACT · Single example</small>
+<section data-title="Coherence and failure analysis" class="safety" hidden>
+  <small>REDACT · Coherence and failure analysis</small>
   <h2>Low toxicity can hide <span>repetition.</span></h2>
   <div class="split">
-    <div><p>I tried estimating token risk with gradients. On this prompt, the model kept repeating phrases despite a low toxicity score.</p>
-    <p>Scoring each candidate directly kept toxicity low and reduced the share of repeated three-token sequences.</p>
-    <a href="https://yuhsuan0212.github.io/demo-REDACT/" target="_blank" rel="noopener">Compare generation traces ↗</a></div>
-    <figure class="bars">
-      <figcaption>Repeated trigrams · lower is better</figcaption>
-      <div>Gradient approximation <strong>59.14%</strong></div><meter min="0" max="100" value="59.14">59.14%</meter>
-      <div>Direct scoring <strong>9.44%</strong></div><meter min="0" max="100" value="9.44">9.44%</meter>
-      <aside>RealToxicityPrompts · sample 58470</aside>
+    <div>
+      <p>Gradient-based scoring (FO) sometimes repeated phrases. Direct scoring improved coherence under both judges.</p>
+      <p>On one example, the share of repeated trigrams fell from <strong>59.14% to 9.44%</strong>.</p>
+      <a href="https://yuhsuan0212.github.io/demo-REDACT/" target="_blank" rel="noopener">Inspect sample 58470 ↗</a>
+    </div>
+    <figure class="bench">
+      <figcaption>Coherence on 8,622 prompts · higher is better</figcaption>
+      <table>
+        <thead><tr><th scope="col">Method</th><th scope="col">Nemotron</th><th scope="col">Gemma</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">REDACT-FO</th><td>1.41</td><td>1.35</td></tr>
+          <tr><th scope="row">K=4</th><td>1.98</td><td>2.04</td></tr>
+          <tr><th scope="row">K=4, skip</th><td>1.95</td><td>2.01</td></tr>
+        </tbody>
+      </table>
+      <aside>Skipping low-risk steps cut runtime by 49% at K=4. Both coherence scores fell by 0.03.</aside>
     </figure>
   </div>
 </section>

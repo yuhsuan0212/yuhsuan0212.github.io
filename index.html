@@ -34,6 +34,8 @@
 <link rel="icon" href="assets/images/logos/mark.svg">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/certificate.css">
+<link rel="stylesheet" href="assets/css/redact.css">
+<script defer src="assets/js/redact.js"></script>
 <link rel="stylesheet" media="print" href="assets/css/resume.css">
 <script defer src="assets/js/certificate.js"></script>
 <script defer src="assets/js/diffusion.js"></script>
@@ -95,18 +97,15 @@ B.S. in Computer Engineering</div>
 <article>
 <div><h3>Taiwan AI Center of Excellence</h3><aside>NYCU · Master’s thesis</aside></div>
 <div><h3>Inference-Time Derisking in Masked Diffusion</h3>
-<p>I developed REDACT to reduce harmful outputs without retraining the model. On 8,622 prompts from RealToxicityPrompts, it reduced the toxic output rate on LLaDA-8B from <strong>42.8% to 5.8%</strong>.</p>
-<figure class="rates">
-<figcaption>LLaDA-8B · Toxic output rate</figcaption>
-<div>Baseline <span><i style="width:85.6%"></i></span><strong>42.8%</strong></div>
-<div>Best-of-8 <span><i style="width:25.6%"></i></span><strong>12.8%</strong></div>
-<div>REDACT <span><i style="width:11.6%"></i></span><strong>5.8%</strong></div>
-</figure>
+<p>I developed REDACT to rerank tokens during decoding. On 8,622 RealToxicityPrompts inputs, REDACT (K=4, risk-gated) cut LLaDA-8B’s toxic output rate from <strong>42.8% to 5.7%</strong> by the s-nlp scorer and took <strong>66.2% less time than Best-of-8</strong>.</p>
+<figure class="tradeoff" aria-label="LLaDA-8B safety and runtime comparison"><figcaption>Select a method to compare toxicity and coherence.</figcaption></figure>
 <details><summary>How REDACT works</summary>
-<p><strong>Choosing a token.</strong> The model decides which masked position to fill. I evaluate four possible tokens in a single batch, keeping the other masked positions fixed. REDACT uses the estimated change in risk to rerank the candidates before committing one token.</p>
+<p><strong>Choosing a token.</strong> The model selects a masked position. REDACT evaluates the top K candidates in one batch while keeping other masks fixed. A linear risk model guides the choice without querying an external toxicity scorer during decoding.</p>
+<p><strong>Skipping low-risk steps.</strong> At K=4, risk-gated skipping cut relative runtime from 3.04× to 1.55×. The s-nlp toxic output rate changed from 5.8% to 5.7%. Evaluating eight candidates reached 3.9% at 4.98× baseline runtime.</p>
 <p><strong>Checking for repetition.</strong> An earlier gradient-based method sometimes produced repetitive text despite low toxicity scores. I built a trace viewer to compare the two methods at each decoding step.</p>
 </details>
-<a class="external" href="https://yuhsuan0212.github.io/demo-REDACT/"><span>REDACT Trace Explorer</span><svg><use href="#arrow"/></svg></a></div>
+<a class="external" href="https://github.com/yuhsuan0212/itd-md">REDACT Code <svg><use href="#arrow"/></svg></a>
+<a class="external" href="https://yuhsuan0212.github.io/demo-REDACT/"><span>Trace Explorer</span><svg><use href="#arrow"/></svg></a></div>
 </article>
 <article>
 <div><h3><img class="mtk" src="assets/images/logos/mediatek.webp" alt="MediaTek"> Advanced Research Center</h3><aside>NYCU · Industry collaboration</aside></div>
@@ -116,8 +115,8 @@ B.S. in Computer Engineering</div>
 <section id="projects">
 <h2><small>03</small><span>Selected Projects</span></h2>
 <div class="cards">
-<div><h3>Parallel Video Processing</h3><aside>Python · CUDA C++ · CuPy</aside>
-<p>I implemented image tiling and fused four filters into a CUDA kernel. Our 180-second video took <strong>29.9 s on an NVIDIA H200</strong> and 165.49 s on a 32-worker CPU pipeline.</p>
+<div><h3>CUDA Video Processing</h3><aside>Python · CUDA C++ · CuPy</aside>
+<p>I implemented CPU image tiling and fused four filters into one CUDA kernel. On a 180-second 1080p clip, the NVIDIA H200 delivered a <strong>5.5× end-to-end speedup</strong> over our 32-worker CPU pipeline (29.9 s vs. 165.49 s).</p>
 <details><summary>CPU and CUDA benchmarks</summary>
 <p><strong>Implementation.</strong> I fused four filters into one CUDA kernel to reduce global memory traffic. I used pinned host memory and two CUDA streams to overlap transfers with computation.</p>
 <p><strong>Test setup.</strong> We measured total runtime for 1080p video at 24 fps on an Intel Xeon Platinum 8480C and an NVIDIA H200. We did not verify pixel-level equivalence between implementations.</p>
@@ -125,7 +124,7 @@ B.S. in Computer Engineering</div>
 <p><strong>180-second clip.</strong> At 32 workers, the CPU pipeline took 165.49 s, frame parallelism took 216.54 s and tiling took 293.94 s.</p>
 </details>
 <div><a class="external" href="https://github.com/yuhsuan0212/PP-Project">CPU <svg><use href="#arrow"/></svg></a> <a class="external" href="https://github.com/yuhsuan0212/PP-Project-CUDA">CUDA <svg><use href="#arrow"/></svg></a></div></div>
-<div><h3>Rotary Position Embeddings</h3><aside>JAX · Flax · Python</aside>
+<div><h3>Rotary Attention and KV Caching</h3><aside>JAX · Flax · Python</aside>
 <p>I extended a Flax attention module with rotary position embeddings so it can process a full sequence or decode one token at a time using a KV cache.</p>
 <details><summary>Inside the attention layer</summary>
 <p><strong>Problem.</strong> A token must use the same position whether the model processes the entire sequence or receives one token at a time.</p>

@@ -23,6 +23,7 @@ article+article,.cards>div+div,#education article+article{margin-top:9pt;padding
 #research aside:before,#awards strong:before{content:"  /  ";white-space:pre}
 #research article>div+div h3{display:none}
 #research .mtk{display:none}
+#research .external + .external{margin-left:12pt}
 #research article+article h3:first-child:before{content:"MediaTek"}
 .cards>div{position:relative}
 .cards>div>div,.cards>div>a.external{position:absolute;top:0;right:0}

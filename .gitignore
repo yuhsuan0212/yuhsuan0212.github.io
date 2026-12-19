@@ -1,2 +1,8 @@
 node_modules/
-ICCAD.pdf
+/personal/
+/*.pdf
+/*.tex
+*.aux
+*.log
+*.out
+*.synctex.gz

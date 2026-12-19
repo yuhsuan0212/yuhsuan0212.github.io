@@ -1,0 +1,21 @@
+.tradeoff{margin:0;min-width:0}
+.tradeoff svg{display:block;width:100%;height:auto;fill:#47463f;stroke:none;font:15px Arial,sans-serif}
+.tradeoff .reference{fill:#45453e}
+.tradeoff .exact{fill:#bd3d13;font-weight:bold}
+.tradeoff .fo{fill:#645485}
+.tradeoff [role=button]{cursor:pointer}
+.tradeoff [aria-pressed=true] .dot,.tradeoff g:focus-visible .dot{stroke:#201e1d;stroke-width:2.5px;r:7px}
+#research .tradeoff{margin:24px 0 14px;max-width:620px}
+.reading{font-size:15px;line-height:1.55;padding:10px 14px;border-left:3px solid #ed5223;background:#f1f0eb;font-variant-numeric:tabular-nums}
+.safety .split{grid-template-columns:40% 56%;gap:4%}
+.safety h2{font-size:2.7em;margin-bottom:.6em}
+.safety a{margin-right:.95em}
+@media(max-width:800px) and (orientation:portrait){
+  .safety .split{grid-template-columns:1fr;gap:.6em}
+  .safety h2{font-size:7.6vw}
+  .safety p{margin-bottom:.45em}
+  .safety a{margin-top:.15em}
+  .safety .tradeoff{width:min(100%,55dvh);justify-self:center}
+}
+@media(max-width:500px){.reading{font-size:13px}.tradeoff svg{font-size:16px}}
+@media(max-height:540px) and (orientation:landscape){.safety h2{font-size:2em}.safety .tradeoff{max-width:92dvh}}
